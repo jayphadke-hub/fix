@@ -10,3 +10,6 @@ target/
 
 # Logs
 *.log
+
+.idea/
+out/
