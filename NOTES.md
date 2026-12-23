@@ -1,6 +1,19 @@
-## What works  
+## What works  21/12/26
 encode creates the string of fix msg and also calculates and adds 1)bodylength 2)checksum.in decode we are filling the blank hashmap fields with tags and values.
 ## What confused me    
 nothing
 ## What's next 
 tag 35 is checked in the run method of Handler class
+
+## What works 22/12/26
+if 35=A is sent,if session role is Initiator and session state is LOGON_SENT then Initiator accepts the connection and the session state is connected.
+if session role is ACCEPTOR and session state is NEW,ACCEPTOR sends a logon.
+if 35=1 is sent,we send heartbeat 35=0
+if 35=2 is sent,we are iterating from beginning seq no. to ending seq no. and it sends the msgs again.
+if 35=4 is sent,seq. reset expected number is set
+if 35=5 is sent,logout
+
+There are similar if,else if conditions supported by try catch blocks.
+diff:we r creating a msg object reference of FixMessage and using it in Handler but here we r using streams and Paths.
+i added 52 in he fields hashmap using LocalDateTime,DateTimeFormatter,using format fxn of LocalDateTime.
+Baba explained how DateTime fxn works,i confused handler class with current class;
