@@ -17,3 +17,13 @@ There are similar if,else if conditions supported by try catch blocks.
 diff:we r creating a msg object reference of FixMessage and using it in Handler but here we r using streams and Paths.
 i added 52 in he fields hashmap using LocalDateTime,DateTimeFormatter,using format fxn of LocalDateTime.
 Baba explained how DateTime fxn works,i confused handler class with current class;
+
+24/12/26
+35=D reaches the acceptor's Handler, but no branch handles it, so nothing happens.
+
+25/12/26
+The initiator logs the 35=8 and carries on, with no reaction because there's no branch for it. expected++ still runs, so the sequence numbers stay in step.
+
+What works: the acceptor builds and sends a 35=8 fill when an order arrives, and the initiator prints it.
+What confused me: the condition checks what arrived and not what's being sent.
+What's next: the logout part after the fill,it is still giving heartbeats(35=0) so it is still alive.

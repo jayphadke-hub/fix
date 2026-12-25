@@ -94,11 +94,22 @@ public class Handler extends Thread {
                         logon.setField(98,"0");
                         logon.setField(108,"30");
                         send(logon);
+                        state=SessionState.CONNECTED;
                     }
                     else if(role==SessionRole.INITIATOR && state==SessionState.LOGON_SENT)
                     {
                         state=SessionState.CONNECTED;
                         System.out.println("LOGON SUCCESSFUL");
+                        FixMessage m=getMessage("D");
+                        m.setField(11,"ORD1");
+                        m.setField(55,"INFY");
+                        m.setField(54,"1");
+                        m.setField(38,"100");
+                        m.setField(40,"1");
+                        m.setField(60,m.getField(52));
+                        send(m);
+                        /*state=SessionState.LOGOUT_SENT;
+                        send(m);*/
                     }
                     else
                     {
@@ -129,10 +140,37 @@ public class Handler extends Thread {
                 {
                     expected=msg.getInt(36)-1;
                 }
-                else if(msg.getField(35).equals("5"))
+                else if(msg.getField(35).equals("5") && role==SessionRole.ACCEPTOR && state==SessionState.CONNECTED)
                 {
                     FixMessage logout=getMessage("5");
                     send(logout);
+                    state=SessionState.DISCONNECTED;
+                    System.exit(0);
+                }
+                else if(msg.getField(35).equals("5") && role==SessionRole.INITIATOR && state==SessionState.LOGOUT_SENT)
+                {
+                    System.out.println("LOGOUT COMPLETE");
+                    System.exit(0);
+                }
+                else if(msg.getField(35).equals("D") && role==SessionRole.ACCEPTOR)
+                {
+                    FixMessage f=getMessage("8");
+                    f.setField(11,msg.getField(11));
+                    f.setField(37,"EX1");
+                    f.setField(17,"EXEC1");
+                    f.setField(150,"F");
+                    f.setField(39,"2");
+                    System.out.println("ORDER RECEIVED!!!");
+                    f.setField(55,msg.getField(55));
+                    f.setField(54,msg.getField(54));
+                    f.setField(14,msg.getField(38));
+                    System.out.println("Order received"+"tag 55: "+msg.getField(55)+" tag38: "+msg.getField(38));
+                    send(f);
+                }
+                else if(msg.getField(35).equals("8")&& role==SessionRole.INITIATOR)
+                {
+                    System.out.println("FILL RECEIVED!!!");
+                    System.out.println("tag 55: "+msg.getField(55)+" tag14: "+msg.getField(14));
                 }
                 expected++;
             }
