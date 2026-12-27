@@ -140,17 +140,15 @@ public class Handler extends Thread {
                 {
                     expected=msg.getInt(36)-1;
                 }
-                else if(msg.getField(35).equals("5") && role==SessionRole.ACCEPTOR && state==SessionState.CONNECTED)
+                else if(msg.getField(35).equals("5") && role==SessionRole.ACCEPTOR)
                 {
                     FixMessage logout=getMessage("5");
                     send(logout);
                     state=SessionState.DISCONNECTED;
-                    System.exit(0);
                 }
                 else if(msg.getField(35).equals("5") && role==SessionRole.INITIATOR && state==SessionState.LOGOUT_SENT)
                 {
                     System.out.println("LOGOUT COMPLETE");
-                    System.exit(0);
                 }
                 else if(msg.getField(35).equals("D") && role==SessionRole.ACCEPTOR)
                 {
@@ -171,6 +169,9 @@ public class Handler extends Thread {
                 {
                     System.out.println("FILL RECEIVED!!!");
                     System.out.println("tag 55: "+msg.getField(55)+" tag14: "+msg.getField(14));
+                    FixMessage f=getMessage("5");
+                    send(f);
+                    state=SessionState.LOGOUT_SENT;
                 }
                 expected++;
             }

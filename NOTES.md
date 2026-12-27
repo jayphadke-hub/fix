@@ -27,3 +27,8 @@ The initiator logs the 35=8 and carries on, with no reaction because there's no 
 What works: the acceptor builds and sends a 35=8 fill when an order arrives, and the initiator prints it.
 What confused me: the condition checks what arrived and not what's being sent.
 What's next: the logout part after the fill,it is still giving heartbeats(35=0) so it is still alive.
+
+26/12/26
+What works: Sequence Fill->initiator says goodbye->acceptor says goodbye->logout complete
+What confused me: the "condition is what arrived, body is what I send" idea.
+What's next: exiting the socket is remaining
