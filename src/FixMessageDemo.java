@@ -8,14 +8,21 @@ public class FixMessageDemo {
         FixMessage f=new FixMessage();
         f.setField(8,"FIX.4.4");
         f.setField(35,"D");
-        f.setField(49,"RAM");
-        f.setField(56,"BABU");
+        f.setField(49,"JAY");
+        f.setField(56,"BABA");
         f.setField(34,"5");
         f.setField(11,"ORD1");
         f.setField(55,"INFY");
         f.setField(54,"1");
         f.setField(38,"100");
         f.setField(40,"1");
+        String str=f.encode();
+        String n=str.replace("JAY","RAM");
+        System.out.println(f.isValidBodyLength(n));
+        System.out.println(f.isValidCheckSum(n));
+        n=str.replace("JAY","JAYS");
+        System.out.println(f.isValidBodyLength(n));
+        System.out.println(f.isValidCheckSum(n));
 
         //System.out.println(f.encode());
         //TO DO
