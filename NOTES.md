@@ -32,3 +32,7 @@ What's next: the logout part after the fill,it is still giving heartbeats(35=0) 
 What works: Sequence Fill->initiator says goodbye->acceptor says goodbye->logout complete
 What confused me: the "condition is what arrived, body is what I send" idea.
 What's next: exiting the socket is remaining
+
+28/12/26
+Acceptor:49="BABA" 56="JAY"
+Initiator:49="JAY" 56="BABA"

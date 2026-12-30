@@ -49,9 +49,26 @@ public class FixSession {
                 sb.append(a);
                 if (a == '\u0001') {
                     boolean flag = sb.toString().contains("\u000110=");
+                    FixMessage f=new FixMessage();
                     if (flag) {
+                        if(!(f.isValidCheckSum(sb.toString()) && f.isValidBodyLength(sb.toString())))
+                        {
+                            System.out.println("ERROR!!! Invalid fix message");
+                        }
                         FixMessage m = new FixMessage();
                         m.decode(sb.toString());
+                        if(!(m.getField(49).equals("JAY") && m.getField(56).equals("BABA")) && role==SessionRole.ACCEPTOR)
+                        {
+                            System.out.println("ERROR: EXPECTED: 49=JAY and 56=BABA");
+                            System.out.println("RECEIVED: 49= "+m.getField(49)+" 56= "+m.getField(56));
+                            socket.close();
+                        }
+                        if(!(m.getField(49).equals("BABA") && m.getField(56).equals("JAY")) && role==SessionRole.INITIATOR)
+                        {
+                            System.out.println("ERROR: I expect 49=BABA and 56=JAY");
+                            System.out.println("RECEIVED: 49= "+m.getField(49)+" 56= "+m.getField(56));
+                            socket.close();
+                        }
                         inbound.put(m);
                         System.out.println("recieved raw bytes " +m.toString());
                         sb.setLength(0);

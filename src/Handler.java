@@ -44,8 +44,16 @@ public class Handler extends Thread {
         FixMessage m = new FixMessage();
         m.setField(8, "FIX.4.4");
         m.setField(35, msgType);
-        m.setField(49, "BABA");
-        m.setField(56, "JAY");
+        if(role==SessionRole.ACCEPTOR)
+        {
+            m.setField(49, "BABA");
+            m.setField(56, "JAY");
+        }
+        else
+        {
+            m.setField(49, "JAY");
+            m.setField(56, "BABA");
+        }
         m.setField(34, String.valueOf(outgoing));
 
         LocalDateTime now = LocalDateTime.now();
@@ -153,6 +161,7 @@ public class Handler extends Thread {
                 else if(msg.getField(35).equals("D") && role==SessionRole.ACCEPTOR)
                 {
                     FixMessage f=getMessage("8");
+                    f.setField(56,"JAY");
                     f.setField(11,msg.getField(11));
                     f.setField(37,"EX1");
                     f.setField(17,"EXEC1");
