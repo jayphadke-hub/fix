@@ -36,3 +36,8 @@ What's next: exiting the socket is remaining
 28/12/26
 Acceptor:49="BABA" 56="JAY"
 Initiator:49="JAY" 56="BABA"
+
+31/12/26
+What works:we don't let damaged msg reach the inbound queue,so it doesn't reach the Handler(the brain)
+
+What's next:After a rejection, the Handler and send threads are still running.So we fix that.
