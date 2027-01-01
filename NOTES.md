@@ -41,3 +41,8 @@ Initiator:49="JAY" 56="BABA"
 What works:we don't let damaged msg reach the inbound queue,so it doesn't reach the Handler(the brain)
 
 What's next:After a rejection, the Handler and send threads are still running.So we fix that.
+
+1/1/27
+What works: Any message with a bad checksum or body length is now dropped, and the engine keeps listening.
+What confused me: StringBuilder.replace() works by position, but String.replace() swaps text and returns a new copy.
+What's next: After rejecting a wrong name, Handler and send threads keep running. Need to stop that.

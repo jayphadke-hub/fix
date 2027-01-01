@@ -54,6 +54,8 @@ public class FixSession {
                             if(!(f.isValidCheckSum(sb.toString()) && f.isValidBodyLength(sb.toString())))
                             {
                                 System.out.println("ERROR!!! Invalid fix message");
+                                sb.setLength(0);
+                                continue;
                             }
                         FixMessage m = new FixMessage();
                         m.decode(sb.toString());
