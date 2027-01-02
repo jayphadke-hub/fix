@@ -46,3 +46,8 @@ What's next:After a rejection, the Handler and send threads are still running.So
 What works: Any message with a bad checksum or body length is now dropped, and the engine keeps listening.
 What confused me: StringBuilder.replace() works by position, but String.replace() swaps text and returns a new copy.
 What's next: After rejecting a wrong name, Handler and send threads keep running. Need to stop that.
+
+2/1/27
+What works:After a wrong name, the send thread stops instead of writing to a closed socket.
+Confused me: the while check runs before take(), so the socket can close while the thread is still waiting there.
+Next: Handler keeps running after a rejection, and the other side never closes its socket.

@@ -29,6 +29,10 @@ public class FixSession {
             {
                 FixMessage m=(FixMessage)outbound.take();
                 byte[]bArr=m.encode().getBytes();
+                if(socket.isClosed())
+                {
+                    return;
+                }
                 socket.getOutputStream().write(bArr);
                 System.out.println("sent msg on wire"+m.toString());       
             } 
